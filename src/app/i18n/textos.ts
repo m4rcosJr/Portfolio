@@ -11,6 +11,8 @@ const pt = {
   },
   nav: {
     rotulo: 'Seções',
+    abrirMenu: 'Abrir menu',
+    fecharMenu: 'Fechar menu',
     sobre: 'Sobre',
     tecnologias: 'Tecnologias',
     projetos: 'Projetos',
@@ -115,6 +117,8 @@ const en: Textos = {
   },
   nav: {
     rotulo: 'Sections',
+    abrirMenu: 'Open menu',
+    fecharMenu: 'Close menu',
     sobre: 'About',
     tecnologias: 'Stack',
     projetos: 'Projects',
