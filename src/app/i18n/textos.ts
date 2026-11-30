@@ -11,11 +11,8 @@ const pt = {
   },
   nav: {
     rotulo: 'Seções',
-<<<<<<< HEAD
-=======
     abrirMenu: 'Abrir menu',
     fecharMenu: 'Fechar menu',
->>>>>>> 3a3ed751a477235ac211a0c11b46ce61385c3325
     sobre: 'Sobre',
     tecnologias: 'Tecnologias',
     projetos: 'Projetos',
@@ -120,11 +117,8 @@ const en: Textos = {
   },
   nav: {
     rotulo: 'Sections',
-<<<<<<< HEAD
-=======
     abrirMenu: 'Open menu',
     fecharMenu: 'Close menu',
->>>>>>> 3a3ed751a477235ac211a0c11b46ce61385c3325
     sobre: 'About',
     tecnologias: 'Stack',
     projetos: 'Projects',
