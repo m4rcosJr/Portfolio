@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { IdiomaService } from '../../i18n/idioma.service';
 
 @Component({
   imports: [],
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   styleUrl: './sobre.css',
   templateUrl: './sobre.html',
 })
-export class Sobre {}
+export class Sobre {
+  protected t = inject(IdiomaService).t;
+}

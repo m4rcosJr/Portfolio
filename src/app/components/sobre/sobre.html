@@ -1,20 +1,10 @@
 <section id="sobre" class="mx-auto max-w-5xl px-6 py-20 md:py-24">
   <div class="grid gap-6 md:grid-cols-[10rem_1fr] md:gap-8">
-    <h2 class="text-xl font-medium">Sobre</h2>
+    <h2 class="text-xl font-medium">{{ t().sobre.titulo }}</h2>
     <div class="max-w-2xl space-y-4 leading-7 text-ink-2">
-      <p>
-        Desenvolvo sistemas completos, do banco de dados à interface: back-end em C# com ASP.NET Core
-        e Entity Framework Core, e front-end em Angular.
-      </p>
-      <p>
-        Já coloquei no ar um sistema de agendamento para a barbearia do meu irmão, uma landing page para
-        uma loja de autopeças e um site para uma confeitaria.
-      </p>
-      <p>
-        Na faculdade, montei um sistema completo para uma ONG fictícia de adoção de animais, com API de
-        25 endpoints, SQL Server e um recomendador em Python. Curso Análise e Desenvolvimento de Sistemas
-        na UNIP e trabalho como estagiário de desenvolvimento.
-      </p>
+      @for (p of t().sobre.paragrafos; track $index) {
+        <p>{{ p }}</p>
+      }
     </div>
   </div>
 </section>

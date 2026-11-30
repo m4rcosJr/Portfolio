@@ -11,16 +11,16 @@
       <div>
         <h1 appReveal
             class="text-4xl font-medium leading-[1.08] md:text-5xl md:leading-[1.05] md:tracking-[-0.03em]">
-          Transformo problemas reais em software que funciona
+          {{ t().hero.titulo }}
         </h1>
         <p appReveal [revealDelay]="120" class="mt-6 max-w-xl text-lg leading-7 text-ink-2">
-          Sites e sistemas que já estão no ar para clientes reais, do banco de dados à interface
+          {{ t().hero.subtitulo }}
         </p>
         <div appReveal [revealDelay]="240" class="mt-10 flex items-center gap-3">
           <a href="#projetos"
-             class="rounded-lg bg-ink px-5 py-3 text-sm font-medium text-page transition-colors duration-150 ease-soft hover:bg-white">Ver projetos</a>
+             class="rounded-lg bg-ink px-5 py-3 text-sm font-medium text-page transition-colors duration-150 ease-soft hover:bg-white">{{ t().hero.verProjetos }}</a>
           <a href="#contato"
-             class="rounded-lg border border-line bg-raised px-5 py-3 text-sm text-ink transition-colors duration-150 ease-soft hover:border-ink-3">Contato</a>
+             class="rounded-lg border border-line bg-raised px-5 py-3 text-sm text-ink transition-colors duration-150 ease-soft hover:border-ink-3">{{ t().hero.contato }}</a>
         </div>
       </div>
 
@@ -30,7 +30,7 @@
              srcset="images/marcos-hero-480.webp 480w, images/marcos-hero-800.webp 800w"
              sizes="(min-width: 1024px) 26rem, 18rem"
              width="800" height="958" fetchpriority="high" decoding="async"
-             alt="Retrato de Marcos Junior, de camisa preta e braços cruzados, em um hexágono azul"
+             [alt]="t().hero.altFoto"
              class="block h-auto w-full" />
       </div>
     </div>
