@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { IdiomaService } from '../../i18n/idioma.service';
 import { Reveal } from '../../shared/reveal';
 
 @Component({
@@ -7,4 +8,6 @@ import { Reveal } from '../../shared/reveal';
   templateUrl: './hero.html',
   styleUrl: './hero.css',
 })
-export class Hero {}
+export class Hero {
+  protected t = inject(IdiomaService).t;
+}
