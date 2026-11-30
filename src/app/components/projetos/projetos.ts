@@ -59,7 +59,7 @@ export class Projetos {
       full: 'images/projetos/pietra-doces-full.webp',
       largura: 1280,
       altura: 2376,
-      url: 'https://pietra-sweet-dreams.vercel.app',
+      url: 'https://pietradoces.vercel.app/',
     },
   ];
 

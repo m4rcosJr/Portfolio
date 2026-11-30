@@ -1,4 +1,8 @@
+<<<<<<< HEAD
+import { Component, DestroyRef, afterNextRender, inject, signal } from '@angular/core';
+=======
 import { Component, DestroyRef, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
+>>>>>>> 3a3ed751a477235ac211a0c11b46ce61385c3325
 import { IdiomaService } from '../../i18n/idioma.service';
 import { Idioma } from '../../i18n/textos';
 
@@ -16,10 +20,19 @@ export class Header {
   protected t = this.idioma.t;
 
   // O nome de cada link vem do dicionário (t().nav[id]), por isso aqui só fica o id
+<<<<<<< HEAD
+  secoes = [
+    { id: 'sobre', soDesktop: false },
+    { id: 'tecnologias', soDesktop: true },
+    { id: 'projetos', soDesktop: false },
+    { id: 'contato', soDesktop: false },
+  ] as const;
+=======
   secoes = [{ id: 'sobre' }, { id: 'tecnologias' }, { id: 'projetos' }, { id: 'contato' }] as const;
 
   menuAberto = signal(false);
   private botaoMenu = viewChild<ElementRef<HTMLButtonElement>>('botaoMenu');
+>>>>>>> 3a3ed751a477235ac211a0c11b46ce61385c3325
 
   // O nome por extenso aparece como dica ao passar o mouse
   opcoes: { id: Idioma; sigla: string; nome: string }[] = [
