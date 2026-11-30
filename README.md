@@ -1,59 +1,59 @@
-# Portfolio
+# Portfólio · Marcos Junior
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Meu site pessoal, com os projetos que já coloquei no ar e um formulário para falar comigo.
 
-## Development server
+**No ar:** https://m4rcosjr.github.io/Portfolio/
 
-To start a local development server, run:
+## O que tem no site
 
-```bash
-ng serve
-```
+- Apresentação com foto e fundo animado
+- Sobre mim e as tecnologias que uso
+- Quatro projetos, cada um com um visualizador que mostra o site inteiro sem sair da página
+- Formulário de contato que envia a mensagem direto para o meu e-mail
+- Versão em português e em inglês, com troca no topo da página
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Feito com
 
-## Code scaffolding
+- Angular 22, com componentes standalone e signals
+- Tailwind CSS v4
+- TypeScript
+- EmailJS para o envio do formulário
+- Vitest para os testes
+- GitHub Actions + GitHub Pages para publicar
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Rodando na sua máquina
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Precisa do Node 22 ou mais novo.
 
 ```bash
-ng build
+npm ci
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+O site abre em `http://localhost:4200`.
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Outros comandos:
 
 ```bash
-ng test
+npm test          # roda os testes
+npm run build     # gera a build em dist/portfolio/browser
 ```
 
-## Running end-to-end tests
+## Onde fica cada coisa
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
+```
+src/app/
+  components/     uma pasta por seção (header, hero, sobre, tecnologias, projetos, contato)
+  i18n/           textos em português e inglês e o serviço que troca o idioma
+  shared/         diretiva que anima as seções ao rolar a página
+  emailjs.config.ts
+public/images/    fotos, logo e capturas dos projetos
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Todo texto do site está em `src/app/i18n/textos.ts`. Para mudar uma frase, é ali que se mexe, nos dois idiomas. Se uma chave faltar em um deles, a build acusa o erro.
 
-## Additional Resources
+## Publicação
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+A cada push na `main`, o workflow em `.github/workflows/deploy.yml` roda os testes, gera a build e publica no GitHub Pages. Se um teste falhar, o site no ar continua o mesmo.
+
+Os arquivos `index.html`, `style.css` e a pasta `images/` na raiz são do site anterior, feito em HTML e CSS. Eles não entram na versão publicada.

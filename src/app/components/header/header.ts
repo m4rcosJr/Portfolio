@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import { Component, DestroyRef, afterNextRender, inject, signal } from '@angular/core';
+=======
+import { Component, DestroyRef, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
+>>>>>>> 3a3ed751a477235ac211a0c11b46ce61385c3325
 import { IdiomaService } from '../../i18n/idioma.service';
 import { Idioma } from '../../i18n/textos';
 
@@ -6,18 +10,29 @@ import { Idioma } from '../../i18n/textos';
   selector: 'app-header',
   templateUrl: './header.html',
   styleUrl: './header.css',
+  host: {
+    // Esc fecha o menu do celular e devolve o foco ao botão
+    '(document:keydown.escape)': 'fecharMenu(true)',
+  },
 })
 export class Header {
   protected idioma = inject(IdiomaService);
   protected t = this.idioma.t;
 
   // O nome de cada link vem do dicionário (t().nav[id]), por isso aqui só fica o id
+<<<<<<< HEAD
   secoes = [
     { id: 'sobre', soDesktop: false },
     { id: 'tecnologias', soDesktop: true },
     { id: 'projetos', soDesktop: false },
     { id: 'contato', soDesktop: false },
   ] as const;
+=======
+  secoes = [{ id: 'sobre' }, { id: 'tecnologias' }, { id: 'projetos' }, { id: 'contato' }] as const;
+
+  menuAberto = signal(false);
+  private botaoMenu = viewChild<ElementRef<HTMLButtonElement>>('botaoMenu');
+>>>>>>> 3a3ed751a477235ac211a0c11b46ce61385c3325
 
   // O nome por extenso aparece como dica ao passar o mouse
   opcoes: { id: Idioma; sigla: string; nome: string }[] = [
@@ -25,6 +40,12 @@ export class Header {
     { id: 'en', sigla: 'EN', nome: 'English' },
   ];
   ativa = signal('');
+
+  fecharMenu(devolverFoco = false) {
+    if (!this.menuAberto()) return;
+    this.menuAberto.set(false);
+    if (devolverFoco) this.botaoMenu()?.nativeElement.focus();
+  }
 
   constructor() {
     const destroyRef = inject(DestroyRef);

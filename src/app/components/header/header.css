@@ -1,0 +1,10 @@
+/* A lista desce um pouco ao abrir, em vez de surgir de uma vez */
+.menu-celular {
+  animation: descer 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes descer {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-celular { animation: none; }
+}

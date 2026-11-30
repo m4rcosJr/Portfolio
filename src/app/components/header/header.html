@@ -1,4 +1,5 @@
 <header class="sticky top-0 z-50 border-b border-line bg-page">
+<<<<<<< HEAD
   <nav [attr.aria-label]="t().nav.rotulo" class="mx-auto flex h-14 max-w-5xl items-center gap-4 px-6">
     <a href="#inicio" class="mr-auto flex items-center gap-2 font-medium text-ink">
       <img src="images/favicon-mj.png" width="28" height="28" alt="" />
@@ -31,4 +32,76 @@
       }
     </div>
   </nav>
+=======
+  <div class="mx-auto flex h-14 max-w-5xl items-center gap-3 px-6 sm:gap-4">
+    <a href="#inicio" (click)="fecharMenu()" class="mr-auto flex shrink-0 items-center gap-2 font-medium text-ink">
+      <img src="images/favicon-mj.png" width="28" height="28" alt="" class="shrink-0" />
+      <span class="max-[379px]:sr-only">Marcos Junior</span>
+    </a>
+
+    <!-- Desktop: links lado a lado -->
+    <nav [attr.aria-label]="t().nav.rotulo" class="hidden sm:block">
+      <ul class="flex gap-6 text-sm text-ink-2">
+        @for (s of secoes; track s.id) {
+          <li>
+            <a [href]="'#' + s.id"
+               [attr.aria-current]="ativa() === s.id ? 'true' : null"
+               class="relative py-1 transition-colors duration-150 ease-soft hover:text-ink aria-[current=true]:text-ink after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-cyan after:transition-transform after:duration-300 after:ease-soft aria-[current=true]:after:scale-x-100">
+              {{ t().nav[s.id] }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div role="group" [attr.aria-label]="t().idioma.grupo"
+         class="relative grid shrink-0 grid-cols-2 rounded-md border border-line p-0.5 font-mono text-xs sm:ml-2">
+      <span aria-hidden="true"
+            class="absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-[4px] bg-raised transition-transform duration-300 ease-soft motion-reduce:transition-none"
+            [class.translate-x-full]="idioma.atual() === 'en'"></span>
+      @for (op of opcoes; track op.id) {
+        <button type="button" (click)="idioma.trocar(op.id)"
+                [attr.aria-pressed]="idioma.atual() === op.id"
+                [attr.lang]="op.id" [title]="op.nome"
+                class="relative px-2.5 py-2 text-ink-3 transition-colors duration-150 ease-soft hover:text-ink aria-pressed:text-ink sm:px-2 sm:py-1">
+          {{ op.sigla }}
+        </button>
+      }
+    </div>
+
+    <!-- Celular: botão que abre a lista -->
+    <button #botaoMenu type="button" (click)="menuAberto.set(!menuAberto())"
+            [attr.aria-expanded]="menuAberto()" aria-controls="menu-celular"
+            [attr.aria-label]="menuAberto() ? t().nav.fecharMenu : t().nav.abrirMenu"
+            class="grid size-9 shrink-0 place-items-center rounded-md border border-line text-ink-2 transition-colors duration-150 ease-soft hover:text-ink aria-expanded:text-ink sm:hidden">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        @if (menuAberto()) {
+          <path d="M3 3l10 10M13 3L3 13" />
+        } @else {
+          <path d="M2 4.5h12M2 8h12M2 11.5h12" />
+        }
+      </svg>
+    </button>
+  </div>
+
+  @if (menuAberto()) {
+    <nav id="menu-celular" [attr.aria-label]="t().nav.rotulo"
+         class="menu-celular absolute inset-x-0 top-full border-y border-line bg-page sm:hidden">
+      <ul class="px-6 py-2">
+        @for (s of secoes; track s.id) {
+          <li class="border-b border-line last:border-b-0">
+            <a [href]="'#' + s.id" (click)="fecharMenu()"
+               [attr.aria-current]="ativa() === s.id ? 'true' : null"
+               class="flex items-center justify-between py-3.5 text-ink-2 transition-colors duration-150 ease-soft hover:text-ink aria-[current=true]:text-ink">
+              {{ t().nav[s.id] }}
+              @if (ativa() === s.id) {
+                <span aria-hidden="true" class="size-1.5 rounded-full bg-cyan"></span>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+  }
+>>>>>>> 3a3ed751a477235ac211a0c11b46ce61385c3325
 </header>
