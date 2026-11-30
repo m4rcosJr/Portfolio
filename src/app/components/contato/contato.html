@@ -1,32 +1,32 @@
 <section id="contato" class="mx-auto max-w-5xl px-6 py-20 md:py-24">
   <div class="grid gap-6 md:grid-cols-[10rem_1fr] md:gap-8">
-    <h2 class="text-xl font-medium">Contato</h2>
+    <h2 class="text-xl font-medium">{{ t().contato.titulo }}</h2>
 
     <div>
       <p class="max-w-xl text-lg leading-7 text-ink-2">
-        Tem um site ou um sistema em mente? Conte o que você precisa e eu respondo no e-mail que você deixar aqui.
+        {{ t().contato.intro }}
       </p>
 
       <div class="mt-10 grid gap-12 lg:grid-cols-[1fr_15rem]">
         @if (estado() === 'enviado') {
           <div role="status" class="self-start rounded-xl border border-line bg-card p-6">
-            <p class="font-medium">Mensagem enviada.</p>
-            <p class="mt-2 text-ink-2">Chegou na minha caixa de entrada. Respondo no e-mail que você informou.</p>
+            <p class="font-medium">{{ t().contato.enviado.titulo }}</p>
+            <p class="mt-2 text-ink-2">{{ t().contato.enviado.texto }}</p>
             <button type="button" (click)="novaMensagem()"
                     class="mt-5 text-sm text-cyan underline-offset-4 hover:underline">
-              Escrever outra mensagem
+              {{ t().contato.enviado.outra }}
             </button>
           </div>
         } @else {
           <form [formGroup]="form" (ngSubmit)="enviar()" novalidate class="space-y-5">
             <div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
-              <label>Não preencha este campo
+              <label>{{ t().contato.isca }}
                 <input type="text" formControlName="site" tabindex="-1" autocomplete="off" />
               </label>
             </div>
 
             <div>
-              <label for="campo-nome" class="text-sm text-ink-2">Nome</label>
+              <label for="campo-nome" class="text-sm text-ink-2">{{ t().contato.campos.nome }}</label>
               <input id="campo-nome" type="text" formControlName="nome" autocomplete="name"
                      [attr.aria-invalid]="erro('nome') ? 'true' : null"
                      [attr.aria-describedby]="erro('nome') ? 'erro-nome' : null"
@@ -37,7 +37,7 @@
             </div>
 
             <div>
-              <label for="campo-email" class="text-sm text-ink-2">E-mail</label>
+              <label for="campo-email" class="text-sm text-ink-2">{{ t().contato.campos.email }}</label>
               <input id="campo-email" type="email" formControlName="email" autocomplete="email"
                      [attr.aria-invalid]="erro('email') ? 'true' : null"
                      [attr.aria-describedby]="erro('email') ? 'erro-email' : null"
@@ -48,7 +48,7 @@
             </div>
 
             <div>
-              <label for="campo-mensagem" class="text-sm text-ink-2">Mensagem</label>
+              <label for="campo-mensagem" class="text-sm text-ink-2">{{ t().contato.campos.mensagem }}</label>
               <textarea id="campo-mensagem" formControlName="mensagem" rows="5"
                         [attr.aria-invalid]="erro('mensagem') ? 'true' : null"
                         [attr.aria-describedby]="erro('mensagem') ? 'erro-mensagem' : null"
@@ -61,11 +61,11 @@
             <div class="flex flex-wrap items-center gap-4">
               <button type="submit" [disabled]="estado() === 'enviando'"
                       class="rounded-lg bg-ink px-5 py-3 text-sm font-medium text-page transition-colors duration-150 ease-soft hover:bg-white disabled:cursor-wait disabled:opacity-60">
-                {{ estado() === 'enviando' ? 'Enviando…' : 'Enviar mensagem' }}
+                {{ estado() === 'enviando' ? t().contato.enviando : t().contato.enviar }}
               </button>
               <p role="status" class="text-sm text-red-300">
                 @if (estado() === 'erro') {
-                  Não consegui enviar agora. Tente de novo ou escreva direto para
+                  {{ t().contato.falha }}
                   <a href="mailto:marcosfsjr10@gmail.com" class="underline underline-offset-4">marcosfsjr10@gmail.com</a>.
                 }
               </p>
@@ -74,7 +74,7 @@
         }
 
         <div>
-          <p class="text-sm text-ink-3">Prefere escrever direto?</p>
+          <p class="text-sm text-ink-3">{{ t().contato.direto }}</p>
           <ul class="mt-3 space-y-2 text-sm">
             <li>
               <a href="mailto:marcosfsjr10@gmail.com"
@@ -83,12 +83,12 @@
             <li>
               <a href="https://github.com/m4rcosJr" target="_blank" rel="noopener"
                  class="text-ink-2 underline-offset-4 transition-colors duration-150 ease-soft hover:text-ink hover:underline">
-                GitHub<span class="sr-only"> (abre em nova aba)</span></a>
+                GitHub<span class="sr-only">{{ t().novaAba }}</span></a>
             </li>
             <li>
               <a href="https://www.linkedin.com/in/marcos-juniordev/" target="_blank" rel="noopener"
                  class="text-ink-2 underline-offset-4 transition-colors duration-150 ease-soft hover:text-ink hover:underline">
-                LinkedIn<span class="sr-only"> (abre em nova aba)</span></a>
+                LinkedIn<span class="sr-only">{{ t().novaAba }}</span></a>
             </li>
           </ul>
         </div>

@@ -1,15 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { EMAILJS } from '../../emailjs.config';
+import { IdiomaService } from '../../i18n/idioma.service';
 
 type Campo = 'nome' | 'email' | 'mensagem';
 type Estado = 'parado' | 'enviando' | 'enviado' | 'erro';
-
-const MENSAGENS: Record<Campo, string> = {
-  nome: 'Como posso te chamar?',
-  email: 'Esse e-mail parece incompleto. Confira o @ e o final, como .com.',
-  mensagem: 'Escreva ao menos uma frase para eu entender o que você precisa.',
-};
 
 @Component({
   selector: 'app-contato',
@@ -19,6 +14,7 @@ const MENSAGENS: Record<Campo, string> = {
 })
 export class Contato {
   private fb = inject(FormBuilder);
+  protected t = inject(IdiomaService).t;
 
   estado = signal<Estado>('parado');
   tentou = signal(false);
@@ -34,7 +30,8 @@ export class Contato {
   erro(campo: Campo): string | null {
     const c = this.form.controls[campo];
     if (c.valid || !(c.touched || this.tentou())) return null;
-    return MENSAGENS[campo];
+    // Lê do idioma atual: se a pessoa trocar o idioma com o erro na tela, a mensagem acompanha
+    return this.t().contato.erros[campo];
   }
 
   async enviar() {
