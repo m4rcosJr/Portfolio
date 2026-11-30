@@ -1,4 +1,6 @@
 import { Component, DestroyRef, afterNextRender, inject, signal } from '@angular/core';
+import { IdiomaService } from '../../i18n/idioma.service';
+import { Idioma } from '../../i18n/textos';
 
 @Component({
   selector: 'app-header',
@@ -6,11 +8,21 @@ import { Component, DestroyRef, afterNextRender, inject, signal } from '@angular
   styleUrl: './header.css',
 })
 export class Header {
+  protected idioma = inject(IdiomaService);
+  protected t = this.idioma.t;
+
+  // O nome de cada link vem do dicionário (t().nav[id]), por isso aqui só fica o id
   secoes = [
-    { id: 'sobre', nome: 'Sobre', soDesktop: false },
-    { id: 'tecnologias', nome: 'Tecnologias', soDesktop: true },
-    { id: 'projetos', nome: 'Projetos', soDesktop: false },
-    { id: 'contato', nome: 'Contato', soDesktop: false },
+    { id: 'sobre', soDesktop: false },
+    { id: 'tecnologias', soDesktop: true },
+    { id: 'projetos', soDesktop: false },
+    { id: 'contato', soDesktop: false },
+  ] as const;
+
+  // O nome por extenso aparece como dica ao passar o mouse
+  opcoes: { id: Idioma; sigla: string; nome: string }[] = [
+    { id: 'pt-BR', sigla: 'PT', nome: 'Português (Brasil)' },
+    { id: 'en', sigla: 'EN', nome: 'English' },
   ];
   ativa = signal('');
 
